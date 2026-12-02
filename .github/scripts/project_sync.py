@@ -5,7 +5,7 @@ Two jobs, picked by the first argument:
   issue    Runs when an issue in this repository is opened, closed or reopened. It adds the issue
            to the project, and when the issue closes it fills in Done on, the Month and the next
            release milestone, then moves it to Merged. Closed as not planned, it's archived.
-  release  Runs on the 2nd of each month. If all five templates have a release for the 1st, it
+  release  Runs on the 2nd of each month. If all five templates have released this month, it
            moves that milestone's Merged items to Released, rolls anything still open into next
            month, closes the milestone and makes sure the next two months exist. If a template
            has no release, it opens an issue here instead and leaves the board alone.
@@ -265,13 +265,15 @@ def on_issue():
     summary(f"- Done on {closed}, moved to Merged")
 
 
-# Job two: the monthly release went out on the 1st.
+# Job two: the monthly release went out on the 1st. GitHub sometimes runs the release schedule
+# a day late, and a failed release gets re-run by hand, so any release in the same month counts.
 
 def missing_releases(title):
+    month = title.rsplit(".", 1)[0] + "."
     missing = []
     for template in TEMPLATES:
         releases = gh("api", f"repos/{ORG}/{template}/releases?per_page=30")
-        if not any(r["tag_name"].startswith(title + ".") and not r["draft"] for r in releases):
+        if not any(r["tag_name"].startswith(month) and not r["draft"] for r in releases):
             missing.append(template)
     return missing
 
@@ -279,7 +281,7 @@ def missing_releases(title):
 def report_missing(title, missing):
     issue_title = f"The {title} release is missing"
     body = "\n".join([
-        f"These templates have no `{title}.*` release, so the project board hasn't been rolled over:",
+        f"These templates have no release this month, so the project board hasn't been rolled over:",
         "",
         *[f"- [{t}](https://github.com/{ORG}/{t}/actions)" for t in missing],
         "",
