@@ -26,4 +26,4 @@ This is the shared repository for the Lean Mean Clean Apps organisation: the org
 | --- | --- |
 | `planning` | Start a piece of work, ask for a decision, plan a month or release, open issues or pull requests for template work, or pick up someone else's work |
 
-The engineering skills, and the persona Jacques, live in each template repository under `.agents`. Read them there for template changes.
+The engineering skills live in each template repository under `.agents`, and the persona Jacques is in each template's `AGENTS.md`. Read them there for template changes.
