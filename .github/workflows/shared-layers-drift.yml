@@ -86,7 +86,6 @@ jobs:
 
           # Build, style, agent, community and GitHub files that every template carries unchanged.
           shared+=(
-            .agents/agents/jacques.md
             .dockerignore
             .editorconfig
             .gitattributes
@@ -265,7 +264,7 @@ jobs:
 
           Fix it like this:
 
-          1. Clone all five templates side by side. Read AGENTS.md, .agents/agents/jacques.md and .agents/skills/family-sync/SKILL.md in CleanMinimalApi before you change anything.
+          1. Clone all five templates side by side. Read AGENTS.md and .agents/skills/family-sync/SKILL.md in CleanMinimalApi before you change anything.
           2. For every file above, use git log in each template to find which copy changed last and the pull request that changed it. Minimal API is only the reference for the comparison. A fix that was merged in one template and never carried to the others should be copied to the others, not reverted.
           3. If more than one copy changed and they disagree, or you can't tell which change was intended, stop and ask before you change anything. Say which files and which pull requests.
           4. Follow family-sync. If CleanMinimalApi needs the change, make it there first. Then open the same branch, chore/sync-shared-files, with the same title and description in every template that needs it, in this order: MCP, GraphQL, Web API, Lambda Function. Swap the template name the way family-sync says, and copy family-sync itself as it is.
