@@ -92,7 +92,6 @@ jobs:
             .gitignore
             ACCESSIBILITY.md
             BannedSymbols.txt
-            CLAUDE.md
             CODE_OF_CONDUCT.md
             Directory.Build.props
             LICENSE.md
